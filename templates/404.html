@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}404 — {{ site.name }}{% endblock %}
+{% block content %}
+<section class="notfound">
+  <h1>404</h1>
+  <p>यह पेज नहीं मिला।</p>
+  <a class="see-all" href="{{ url_for('index') }}">होम पर जाएं</a>
+</section>
+{% endblock %}

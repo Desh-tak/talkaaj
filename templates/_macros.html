@@ -1,0 +1,48 @@
+{# Reusable bits used across pages #}
+
+{% macro thumb(article, cls='') %}
+  {% if article.image %}
+  <span class="thumb {{ cls }}" style="background-image:url('{{ article.image }}')"></span>
+  {% else %}
+  <span class="thumb thumb-ph {{ cls }}">{{ category_name(article.category) }}</span>
+  {% endif %}
+{% endmacro %}
+
+{# Card with image on top of left, title, meta, excerpt — used in category sections & pages #}
+{% macro card(article) %}
+<article class="card">
+  <a class="card-thumb" href="{{ url_for('article', slug=article.slug) }}">
+    {{ thumb(article) }}
+  </a>
+  <div class="card-body">
+    <h3 class="card-title">
+      <a href="{{ url_for('article', slug=article.slug) }}">{{ article.title }}</a>
+    </h3>
+    <div class="meta">
+      <span class="author">{{ article.author }}</span>
+      <span class="dot">•</span>
+      <span class="date">{{ article.date }}</span>
+    </div>
+    <p class="excerpt">{{ article.excerpt }}</p>
+  </div>
+</article>
+{% endmacro %}
+
+{# Compact list row: small thumb + title + date #}
+{% macro list_row(article) %}
+<article class="row">
+  <a class="row-thumb" href="{{ url_for('article', slug=article.slug) }}">{{ thumb(article) }}</a>
+  <div class="row-body">
+    <h3 class="row-title"><a href="{{ url_for('article', slug=article.slug) }}">{{ article.title }}</a></h3>
+    <div class="meta"><span class="date">{{ article.date }}</span></div>
+  </div>
+</article>
+{% endmacro %}
+
+{# Text-only headline row #}
+{% macro text_row(article) %}
+<article class="trow">
+  <h3 class="trow-title"><a href="{{ url_for('article', slug=article.slug) }}">{{ article.title }}</a></h3>
+  <div class="meta"><span class="date">{{ article.date }}</span></div>
+</article>
+{% endmacro %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}{{ site.name }} — {{ site.tagline }}{% endblock %}
+
+{% block content %}
+<!-- ===== Hero ===== -->
+{% if featured %}
+<section class="hero">
+  <div class="hero-main">
+    {% set lead = featured[0] %}
+    <a class="hero-lead" href="{{ url_for('article', slug=lead.slug) }}">
+      {% if lead.image %}
+      <span class="hero-img" style="background-image:url('{{ lead.image }}')"></span>
+      {% else %}
+      <span class="hero-img hero-img-ph">{{ category_name(lead.category) }}</span>
+      {% endif %}
+      <span class="hero-overlay">
+        <span class="hero-date">{{ lead.date }}</span>
+        <span class="hero-title">{{ lead.title }}</span>
+      </span>
+    </a>
+    {% if featured|length > 1 %}
+    {% set second = featured[1] %}
+    <a class="hero-sub" href="{{ url_for('article', slug=second.slug) }}">
+      <span class="hero-sub-title">{{ second.title }}</span>
+      <span class="meta"><span class="date">{{ second.date }}</span></span>
+    </a>
+    {% endif %}
+  </div>
+
+  <div class="hero-mid">
+    {% for a in featured[2:6] %}
+      {{ m.text_row(a) }}
+    {% endfor %}
+  </div>
+
+  <div class="hero-side">
+    {% for a in featured[6:11] %}
+      {{ m.list_row(a) }}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<!-- ===== Category sections ===== -->
+{% for section in sections %}
+{% if section.articles %}
+<section class="cat-section">
+  <div class="section-head">
+    <h2 class="section-title">{{ section.name }}</h2>
+    <a class="see-all" href="{{ url_for('category', slug=section.slug) }}">See All
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>
+    </a>
+  </div>
+  <div class="card-grid">
+    {% for a in section.articles %}
+      {{ m.card(a) }}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endfor %}
+
+<!-- ===== Web Stories ===== -->
+{% if web_stories %}
+<section class="cat-section">
+  <div class="section-head">
+    <h2 class="section-title">वेब स्टोरी</h2>
+    <a class="see-all" href="{{ url_for('category', slug='web-stories') }}">See All
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 6 15 12 9 18"/></svg>
+    </a>
+  </div>
+  <div class="stories-rail">
+    {% for a in web_stories %}
+    <a class="story" href="{{ url_for('article', slug=a.slug) }}">
+      {% if a.image %}
+      <span class="story-img" style="background-image:url('{{ a.image }}')"></span>
+      {% else %}
+      <span class="story-img story-img-ph">{{ category_name(a.category) }}</span>
+      {% endif %}
+      <span class="story-title">{{ a.title }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% endblock %}

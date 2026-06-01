@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}{{ site.name }}{% endblock %}</title>
+  <meta name="description" content="{{ site.tagline }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- ===== Header ===== -->
+  <header class="site-header">
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <a class="logo" href="{{ url_for('index') }}">
+          <span class="logo-mark">📰</span>
+          <span class="logo-text">{{ site.logo_text }}</span>
+        </a>
+        <nav class="main-nav" aria-label="Primary">
+          <ul>
+            {% for c in nav_categories %}
+            <li><a href="{{ url_for('category', slug=c.slug) }}">{{ c.name }}</a></li>
+            {% endfor %}
+          </ul>
+        </nav>
+        <button class="search-btn" aria-label="Search" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button class="hamburger" aria-label="Menu" type="button">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+    <div class="subnav">
+      <div class="container subnav-inner">
+        {% for t in topics %}
+        <a href="{{ url_for('index') }}">{{ t }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- ===== Footer ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-about">
+        <div class="footer-logo"><span class="logo-mark">📰</span> {{ site.logo_text }}</div>
+        <p>{{ site.about }}</p>
+      </div>
+      <div class="footer-col">
+        <h3>Categories</h3>
+        <ul>
+          {% for c in nav_categories %}
+          <li><a href="{{ url_for('category', slug=c.slug) }}">{{ c.name }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Quick Links</h3>
+        <ul>
+          {% for slug, pg in pages.items() %}
+          <li><a href="{{ url_for('page', slug=slug) }}">{{ pg.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Follow Us</h3>
+        <p class="follow-line">Get Latest Update On Social Media</p>
+        <div class="social">
+          <a href="{{ site.social.whatsapp }}" class="s-wa" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="{{ site.social.facebook }}" class="s-ic" target="_blank" rel="noopener" aria-label="Facebook">f</a>
+          <a href="{{ site.social.twitter }}" class="s-ic" target="_blank" rel="noopener" aria-label="X">X</a>
+          <a href="{{ site.social.instagram }}" class="s-ic" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+          <a href="{{ site.social.youtube }}" class="s-ic" target="_blank" rel="noopener" aria-label="YouTube">YT</a>
+          <a href="{{ site.social.telegram }}" class="s-ic" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+        </div>
+      </div>
+    </div>
+    <div class="copyright">
+      <div class="container">© {{ site.name }} • All rights reserved</div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    document.querySelector('.hamburger')?.addEventListener('click', function () {
+      document.querySelector('.main-nav')?.classList.toggle('open');
+    });
+  </script>
+</body>
+</html>

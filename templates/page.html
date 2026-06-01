@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ page.title }} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<article class="post post-static">
+  <div class="post-main">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <div class="post-body">
+      {% for para in page.body.split('\n') %}
+        {% if para.strip() %}<p>{{ para }}</p>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</article>
+{% endblock %}

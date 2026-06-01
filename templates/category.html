@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}{{ category.name }} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<section class="cat-section">
+  <div class="section-head">
+    <h2 class="section-title">{{ category.name }}</h2>
+  </div>
+
+  {% if articles %}
+  <div class="card-grid card-grid-wide">
+    {% for a in articles %}
+      {{ m.card(a) }}
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="empty">इस श्रेणी में अभी कोई खबर नहीं है। <code>content.py</code> में articles जोड़ें।</p>
+  {% endif %}
+</section>
+{% endblock %}

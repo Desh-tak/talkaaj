@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}{{ article.title }} — {{ site.name }}{% endblock %}
+
+{% block content %}
+{% set share_url = request.url %}
+<article class="post">
+  <div class="post-main">
+    <!-- Breadcrumb -->
+    <nav class="crumbs">
+      <a href="{{ url_for('index') }}">होम</a>
+      <span>›</span>
+      <a href="{{ url_for('category', slug=article.category) }}">{{ category_name(article.category) }}</a>
+    </nav>
+
+    <h1 class="post-title">{{ article.title }}</h1>
+
+    {% if article.summary %}
+    <p class="post-summary">{{ article.summary }}</p>
+    {% endif %}
+
+    <div class="meta post-meta">
+      <span class="author">{{ article.author }}</span>
+      <span class="dot">•</span>
+      <span class="date">{{ article.date }}</span>
+    </div>
+
+    <!-- Inline share row (mobile + top) -->
+    <div class="share-row">
+      <span class="share-label">शेयर करें:</span>
+      <a class="sh sh-wa" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%20{{ share_url|urlencode }}">WhatsApp</a>
+      <a class="sh sh-fb" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}">f</a>
+      <a class="sh sh-tw" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text={{ article.title|urlencode }}&url={{ share_url|urlencode }}">X</a>
+      <a class="sh sh-tg" target="_blank" rel="noopener" href="https://t.me/share/url?url={{ share_url|urlencode }}&text={{ article.title|urlencode }}">TG</a>
+    </div>
+
+    {% if article.image %}
+    <div class="post-hero" style="background-image:url('{{ article.image }}')"></div>
+    {% else %}
+    <div class="post-hero post-hero-ph">{{ category_name(article.category) }}</div>
+    {% endif %}
+
+    {% if article.highlights %}
+    <div class="highlights">
+      <h2 class="highlights-title">HIGHLIGHTS</h2>
+      <ol>
+        {% for h in article.highlights %}
+        <li>{{ h }}</li>
+        {% endfor %}
+      </ol>
+    </div>
+    {% endif %}
+
+    <div class="post-body">
+      {% for block in article_blocks(article.body) %}
+        {% if block.tag == 'h2' %}<h2 class="post-h2">{{ block.text }}</h2>
+        {% elif block.tag == 'h3' %}<h3 class="post-h3">{{ block.text }}</h3>
+        {% else %}<p>{{ block.text }}</p>{% endif %}
+      {% endfor %}
+    </div>
+
+    {% if article.tags %}
+    <div class="tags">
+      {% for t in article.tags %}<span class="tag">{{ t }}</span>{% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Author box -->
+    <div class="author-box">
+      <div class="author-avatar">{{ article.author[:1] }}</div>
+      <div class="author-info">
+        <div class="author-name">{{ article.author }}</div>
+        {% if article.author_bio %}<p>{{ article.author_bio }}</p>{% endif %}
+      </div>
+    </div>
+
+    <!-- Join buttons -->
+    <div class="join-row">
+      <a class="join join-wa" target="_blank" rel="noopener" href="{{ site.social.whatsapp }}">WhatsApp ग्रुप जॉइन करें</a>
+      <a class="join join-tg" target="_blank" rel="noopener" href="{{ site.social.telegram }}">Telegram चैनल जॉइन करें</a>
+    </div>
+  </div>
+
+  <!-- Sticky social share sidebar -->
+  <aside class="post-side">
+    <div class="share-sticky">
+      <span class="share-sticky-label">Follow / Share</span>
+      <a class="ss ss-wa" target="_blank" rel="noopener" aria-label="WhatsApp" href="https://api.whatsapp.com/send?text={{ article.title|urlencode }}%20{{ share_url|urlencode }}">WA</a>
+      <a class="ss ss-fb" target="_blank" rel="noopener" aria-label="Facebook" href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|urlencode }}">f</a>
+      <a class="ss ss-tw" target="_blank" rel="noopener" aria-label="X" href="https://twitter.com/intent/tweet?text={{ article.title|urlencode }}&url={{ share_url|urlencode }}">X</a>
+      <a class="ss ss-tg" target="_blank" rel="noopener" aria-label="Telegram" href="https://t.me/share/url?url={{ share_url|urlencode }}&text={{ article.title|urlencode }}">TG</a>
+      <a class="ss ss-ig" target="_blank" rel="noopener" aria-label="Instagram" href="{{ site.social.instagram }}">IG</a>
+      <a class="ss ss-yt" target="_blank" rel="noopener" aria-label="YouTube" href="{{ site.social.youtube }}">YT</a>
+    </div>
+
+    {% if related %}
+    <h3 class="side-title">और पढ़ें</h3>
+    {% for a in related %}
+      {{ m.list_row(a) }}
+    {% endfor %}
+    {% endif %}
+  </aside>
+</article>
+{% endblock %}
