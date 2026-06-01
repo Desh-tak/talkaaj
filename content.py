@@ -71,7 +71,20 @@ PAGES = {
 }
 
 
-def _article(slug, title, category, author, date, excerpt, image="", body=""):
+def _article(slug, title, category, author, date, excerpt, image="", body="",
+             summary="", highlights=None, tags=None, author_bio=""):
+    """Ek article banata hai.
+
+    Extra (optional) fields jo single article page par dikhte hain:
+      summary     -> title ke neeche bold intro paragraph
+      highlights  -> "HIGHLIGHTS" box ke points (list of strings)
+      tags        -> article ke neeche tags (list of strings)
+      author_bio  -> author box me chhota intro
+    body me aap subheadings bhi daal sakte hain:
+      "## " se line shuru karein -> bada subheading (H2)
+      "### " se line shuru karein -> chhota subheading (H3)
+      baaki lines normal paragraph banti hain (khaali line se alag karein).
+    """
     return {
         "slug": slug,
         "title": title,
@@ -80,8 +93,28 @@ def _article(slug, title, category, author, date, excerpt, image="", body=""):
         "date": date,
         "excerpt": excerpt,
         "image": image,
+        "summary": summary,
+        "highlights": highlights or [],
+        "tags": tags or [],
+        "author_bio": author_bio,
         "body": body or excerpt,
     }
+
+
+def article_blocks(body):
+    """Plain-text body ko HTML blocks me todta hai (## = h2, ### = h3, baaki p)."""
+    blocks = []
+    for raw in body.split("\n"):
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("### "):
+            blocks.append({"tag": "h3", "text": line[4:].strip()})
+        elif line.startswith("## "):
+            blocks.append({"tag": "h2", "text": line[3:].strip()})
+        else:
+            blocks.append({"tag": "p", "text": line})
+    return blocks
 
 
 # ---------------------------------------------------------------------------
@@ -91,8 +124,33 @@ ARTICLES = [
     _article(
         "sample-politics-1",
         "यहाँ अपनी राजनीति की हेडलाइन लिखें — यह एक सैंपल लेख है",
-        "politics", "Talkaaj Desk", "June 10, 2025",
+        "politics", "Suman Ghorui", "June 10, 2025",
         "यह एक सैंपल एक्सर्प्ट है। आप content.py फाइल में जाकर अपना असली कंटेंट डाल सकते हैं।",
+        summary=(
+            "यह टाइटल के नीचे दिखने वाला बोल्ड इंट्रो है। यहाँ खबर का सबसे ज़रूरी "
+            "हिस्सा 1-2 लाइन में लिखें ताकि पाठक को तुरंत मुख्य बात समझ आ जाए।"
+        ),
+        highlights=[
+            "यह पहला मुख्य बिंदु है",
+            "दूसरा अहम बिंदु यहाँ लिखें",
+            "तीसरा बिंदु — सबसे ज़रूरी जानकारी",
+            "चौथा बिंदु (वैकल्पिक)",
+        ],
+        tags=["राजनीति", "देश", "सैंपल"],
+        author_bio=(
+            "Experienced content creator. यहाँ लेखक का छोटा परिचय आता है। "
+            "content.py में author_bio बदलकर इसे अपडेट करें।"
+        ),
+        body=(
+            "यह लेख का मुख्य भाग है। आप यहाँ जितने चाहें उतने पैराग्राफ लिख सकते हैं। "
+            "हर पैराग्राफ को एक खाली लाइन से अलग करें।\n\n"
+            "## यहाँ एक बड़ा सबहेडिंग आता है\n"
+            "इस सबहेडिंग के नीचे का पैराग्राफ। आप '##' से बड़ा और '###' से छोटा "
+            "सबहेडिंग बना सकते हैं — बिल्कुल असली न्यूज़ आर्टिकल की तरह।\n\n"
+            "### यह एक छोटा सबहेडिंग है\n"
+            "और यह उसके नीचे का टेक्स्ट। इस तरह आप पूरी खबर को व्यवस्थित ढंग से "
+            "लिख सकते हैं।"
+        ),
     ),
     _article(
         "sample-politics-2",

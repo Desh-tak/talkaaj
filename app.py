@@ -20,6 +20,7 @@ def inject_globals():
         "nav_categories": content.CATEGORIES,
         "topics": content.TOPICS,
         "category_name": content.category_name,
+        "article_blocks": content.article_blocks,
         "pages": content.PAGES,
     }
 
