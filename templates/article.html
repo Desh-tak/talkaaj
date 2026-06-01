@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}{{ article.title }} — {{ site.name }}{% endblock %}
+
+{% block content %}
+<article class="post">
+  <div class="post-main">
+    <a class="post-cat" href="{{ url_for('category', slug=article.category) }}">{{ category_name(article.category) }}</a>
+    <h1 class="post-title">{{ article.title }}</h1>
+    <div class="meta post-meta">
+      <span class="author">{{ article.author }}</span>
+      <span class="dot">•</span>
+      <span class="date">{{ article.date }}</span>
+    </div>
+
+    {% if article.image %}
+    <div class="post-hero" style="background-image:url('{{ article.image }}')"></div>
+    {% else %}
+    <div class="post-hero post-hero-ph">{{ category_name(article.category) }}</div>
+    {% endif %}
+
+    <div class="post-body">
+      {% for para in article.body.split('\n') %}
+        {% if para.strip() %}<p>{{ para }}</p>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+
+  {% if related %}
+  <aside class="post-side">
+    <h3 class="side-title">और पढ़ें</h3>
+    {% for a in related %}
+      {{ m.list_row(a) }}
+    {% endfor %}
+  </aside>
+  {% endif %}
+</article>
+{% endblock %}
